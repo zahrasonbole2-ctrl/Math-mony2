@@ -1,0 +1,205 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ماجراجویی سه دنیای سکه‌ها</title>
+<style>
+:root{--gold:#ffc83d;--teal:#2ee6c5;--coral:#ff5d73;--ink:#fff6e0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+body{margin:0;min-height:100vh;font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);background:radial-gradient(circle at 20% 10%,#5b2fc455,transparent 45%),linear-gradient(160deg,#0e1033,#2a1468)}
+.screen{display:none;max-width:780px;margin:0 auto;padding:12px;position:relative}.screen.on{display:block}
+h1{font-size:clamp(28px,7vw,46px);margin:8px 0;text-align:center;color:var(--gold);text-shadow:0 4px 0 #b36b00,0 0 30px #ffc83d88}
+.glass{background:#ffffff14;border:2px solid #ffffff33;border-radius:26px;padding:14px;box-shadow:0 12px 40px #0008}
+.btn{font:inherit;font-weight:800;font-size:18px;color:#3a2200;background:linear-gradient(#ffe27a,var(--gold) 55%,#f09a00);border:0;border-radius:18px;padding:12px 20px;box-shadow:0 6px 0 #a15f00,0 10px 20px #0006;cursor:pointer}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 #a15f00}.btn.go{background:linear-gradient(#7ff5de,var(--teal) 55%,#0aa88f);box-shadow:0 6px 0 #076b5c,0 10px 20px #0006;color:#033}.btn.on{outline:4px solid #fff}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}.center{text-align:center}
+input{font:inherit;font-size:22px;width:100%;padding:12px;border-radius:16px;border:3px solid var(--gold);background:#0e1033cc;color:#fff;text-align:center;user-select:text}
+#hud{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:15px;margin-bottom:6px}#hud span{background:#0008;border-radius:14px;padding:6px 12px}
+#barw{height:14px;background:#0008;border-radius:9px;overflow:hidden;margin-bottom:8px}#bar{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:.4s}
+.qt{font-size:20px;font-weight:800;text-align:center;line-height:1.8;margin:6px 0}
+.fb{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%) scale(0);font-size:25px;font-weight:900;padding:18px 26px;border-radius:26px;z-index:50;text-align:center;transition:.2s;max-width:90vw;line-height:1.7}.fb.on{transform:translate(-50%,-50%) scale(1)}.fb.ok{background:var(--teal);color:#033;box-shadow:0 0 60px var(--teal)}.fb.no{background:var(--coral);color:#fff;box-shadow:0 0 60px var(--coral)}
+.disp{font-size:32px;font-weight:900;text-align:center;background:#0009;border:3px solid var(--teal);border-radius:16px;padding:4px;min-height:52px;margin:6px auto;max-width:300px;color:var(--teal)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:300px;margin:auto;direction:ltr}.pad button{font:inherit;font-size:24px;font-weight:900;padding:8px;border-radius:16px;border:0;color:#fff;background:linear-gradient(#6a4bd6,#3d2a94);box-shadow:0 5px 0 #20125c;cursor:pointer}.pad button:active{transform:translateY(4px)}
+/* coins */
+.cn{border-radius:50%;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;font:inherit;font-weight:900;line-height:1;border:0;cursor:pointer;margin:3px;box-shadow:inset 0 0 0 4px #fff5,inset 0 -6px 9px #0005,0 6px 10px #0006}.cn small{font-size:10px;font-weight:700}
+.cn:disabled{opacity:.25;cursor:not-allowed}.cn:active:not(:disabled){transform:scale(.9)}
+.v1{width:46px;height:46px;background:radial-gradient(circle at 30% 30%,#f3c28c,#b0733a 60%,#7a4a1c);color:#4a2a08;font-size:16px}
+.v5{width:54px;height:54px;background:radial-gradient(circle at 30% 30%,#f7d9a8,#c88b45 60%,#8a5a22);color:#4a2a08;font-size:18px}
+.v10{width:62px;height:62px;background:radial-gradient(circle at 30% 30%,#fff,#cfd6e6 55%,#8893ad);color:#333;font-size:21px}
+.v100{width:72px;height:72px;background:radial-gradient(circle at 30% 30%,#fff,#d8dce8 45%,#ffd45a 46%,#e0a000);color:#4a3000;font-size:24px}
+.v250{width:80px;height:80px;background:radial-gradient(circle at 30% 30%,#fff3a3,#ffc83d 55%,#b87800);color:#5a3b00;font-size:25px}
+.v500{width:88px;height:88px;background:radial-gradient(circle at 30% 30%,#fff7c0,#ffd84d 40%,#e09a00 80%);color:#5a3b00;font-size:28px;border:4px double #fff9}
+.mini{zoom:.5;margin:2px;animation:pop .25s}@keyframes pop{from{transform:scale(0)}}
+/* shop */
+.shop{position:relative;height:380px;border-radius:22px;overflow:hidden;background:linear-gradient(#fff0c4,#ffd88a 60%,#e8b868);border:4px solid #5b3a18}
+.shop:before{content:"";position:absolute;top:0;left:0;right:0;height:44px;background:repeating-linear-gradient(90deg,#e8384f 0 36px,#fff 36px 72px);border-bottom:8px solid #a01f33;z-index:3;box-shadow:0 6px 10px #0004}
+.shelf{position:absolute;left:4%;right:4%;display:flex;justify-content:space-around;font-size:30px;border-bottom:9px solid #8a5a2b;padding-bottom:2px}
+.kp{position:absolute;left:8%;bottom:100px;font-size:76px;z-index:1}
+.cu{position:absolute;right:5%;bottom:96px;font-size:84px;z-index:1;animation:walk 1s ease-out}@keyframes walk{from{transform:translateX(320px);opacity:0}}
+.bub{position:absolute;top:56px;right:3%;left:30%;background:#fff;color:#2b1a5e;border-radius:20px;padding:10px 14px;font-weight:800;font-size:16px;line-height:1.7;z-index:4;box-shadow:0 5px 0 #0003}
+.cnt{position:absolute;bottom:0;left:0;right:0;height:130px;background:linear-gradient(#c98a46,#7a4a1c);border-top:10px solid #e8b06a;z-index:2}
+.reg{position:absolute;left:10px;top:-52px;background:#4b4f63;color:#7dffb0;font-family:monospace;font-weight:900;padding:6px 10px;border-radius:10px;border:3px solid #2a2d3d;font-size:18px;min-width:120px;text-align:center}
+.itm{position:absolute;right:16px;top:-62px;font-size:52px;text-align:center}.itm b{display:block;font-size:14px;background:#fff;color:#c1121f;border-radius:8px;padding:0 8px;border:2px dashed #c1121f}
+.pile{position:absolute;inset:8px 8px 4px;overflow:hidden;display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center}
+.drawer{background:linear-gradient(#6b4220,#4a2c12);border-radius:18px;padding:8px;margin:10px 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;border:3px solid #2e1a08}
+/* scenes */
+.scene{position:relative;direction:ltr;overflow:hidden;border-radius:22px;border:4px solid #fff5;background:linear-gradient(#5cc8ff,#bdeaff 55%,#e9fbff)}
+.scene.dusk{background:linear-gradient(#3b1f7a,#ff6a88 65%,#ffc371)}
+.scene:before{content:"";position:absolute;right:12%;top:8%;width:70px;height:70px;border-radius:50%;background:radial-gradient(#fff9c4,#ffd54a 60%,#ff9f1c);box-shadow:0 0 50px #ffd54a}
+.layer{position:absolute;left:0;right:0;background-repeat:repeat-x;animation:sc calc(var(--t)*var(--m,1)) linear infinite}@keyframes sc{to{background-position-x:calc(var(--w)*-1)}}
+.l1{--w:480px;--t:14s;bottom:36%;height:140px;background-size:480px 140px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='140'%3E%3Cg fill='%23a78bdc'%3E%3Crect y='60' width='50' height='80'/%3E%3Crect x='60' y='30' width='40' height='110'/%3E%3Crect x='110' y='70' width='60' height='70'/%3E%3Crect x='180' y='20' width='45' height='120'/%3E%3Crect x='235' y='55' width='70' height='85'/%3E%3Crect x='315' y='35' width='40' height='105'/%3E%3Crect x='365' y='75' width='55' height='65'/%3E%3Crect x='430' y='45' width='50' height='95'/%3E%3C/g%3E%3C/svg%3E")}
+.l2{--w:400px;--t:5s;bottom:30%;height:100px;background-size:400px 100px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='100'%3E%3Cg fill='%2338b36b'%3E%3Cellipse cx='60' cy='100' rx='90' ry='60'/%3E%3Cellipse cx='230' cy='100' rx='110' ry='80'/%3E%3Cellipse cx='370' cy='100' rx='80' ry='50'/%3E%3C/g%3E%3Cg fill='%23166b3a'%3E%3Crect x='140' y='40' width='8' height='30'/%3E%3Ccircle cx='144' cy='34' r='20'/%3E%3Crect x='320' y='50' width='8' height='25'/%3E%3Ccircle cx='324' cy='44' r='17'/%3E%3C/g%3E%3C/svg%3E")}
+.dusk .l1{filter:brightness(.55)}.dusk .l2{filter:brightness(.5) saturate(.8)}
+.boost .layer{animation-duration:calc(var(--t)/4)}.boost .dash{animation-duration:.2s}
+.rd{position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(#6a728f,#3a3f55);border-top:8px solid #3da35d}
+.dash{position:absolute;left:0;right:0;height:5px;background:repeating-linear-gradient(90deg,#fff 0 40px,transparent 40px 80px);background-size:80px 5px;animation:dm .5s linear infinite;z-index:1}@keyframes dm{to{background-position-x:-80px}}
+.who{position:absolute;transform:translateY(-85%);transition:top .25s,left .5s;text-align:center;z-index:5}
+.dg{touch-action:none}.digit{width:72px;height:72px;border-radius:50%;font:inherit;font-size:44px;font-weight:900;color:#2b1a5e;background:radial-gradient(circle at 30% 30%,#fff,#ffe9a8);border:4px solid var(--gold);cursor:pointer;box-shadow:0 6px 0 #0005}.digit:active{transform:translateY(4px)}.sp{display:inline-block;font-size:56px;animation:bob .45s infinite;filter:drop-shadow(0 8px 5px #0006)}.mt{font-size:68px;animation-duration:.25s}
+@keyframes bob{0%,100%{transform:scaleX(-1)}50%{transform:scaleX(-1) translateY(-8px)}}
+.who.hit .sp{animation:hit .6s}@keyframes hit{50%{transform:scaleX(-1) rotate(-60deg) translateY(12px)}}
+.mt.wheelie{animation:none;transform:scaleX(-1) rotate(20deg)}
+.gate{position:absolute;top:0;bottom:0;width:190px;left:100%;z-index:4}@keyframes gt{to{left:-260px}}
+.sg{position:absolute;left:0;transform:translateY(-85%);width:150px;padding:7px 5px;border-radius:12px;background:#fff;border:4px solid #e8384f;color:#3a1a00;font-weight:900;text-align:center;font-size:19px;box-shadow:0 5px 0 #0004;direction:rtl;line-height:1.4}.sg.w{width:190px;font-size:14px}
+.sg.good{background:var(--teal);border-color:#067a68}.sg.bad{background:var(--coral);color:#fff}
+.pop{position:absolute;font-size:30px;font-weight:900;z-index:9;color:#fff;text-shadow:0 2px 0 #000;animation:up 1s forwards;pointer-events:none}@keyframes up{to{transform:translateY(-80px);opacity:0}}
+.bc{position:absolute;z-index:9;font-size:24px;animation:bu .9s forwards;pointer-events:none}@keyframes bu{to{transform:translate(var(--x),-90px) rotate(360deg);opacity:0}}
+.lanes{direction:ltr;display:flex;gap:8px;margin-top:10px}.lanes button{flex:1;padding:14px 4px}
+.fl{position:absolute;right:3%;bottom:22%;font-size:40px;z-index:2}
+/* cards & patterns */
+.cards{display:flex;gap:14px;justify-content:center;margin:10px 0}.card{width:84px;height:116px;border-radius:18px;font:inherit;font-size:54px;font-weight:900;color:#fff;border:4px solid #fff;cursor:pointer;box-shadow:0 8px 0 #0006;background:linear-gradient(145deg,#ff8a4c,#e03c6e)}.card:nth-child(2){background:linear-gradient(145deg,#4cc3ff,#5b4cff)}.card:nth-child(3){background:linear-gradient(145deg,#7ef07a,#0aa86a)}.card.used{opacity:.25;transform:translateY(10px)}
+.slots{display:flex;gap:10px;justify-content:center;direction:ltr}.slot{width:64px;height:74px;border:4px dashed var(--gold);border-radius:14px;font-size:44px;font-weight:900;text-align:center;line-height:68px;background:#0007;cursor:pointer}
+.doors{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}.door{width:76px;padding:8px 2px;border-radius:14px;background:#0008;text-align:center;font-size:30px;border:2px solid #fff3}.door b{display:block;font-size:20px;color:var(--gold)}
+.bb{background:linear-gradient(#2d6a4f,#1b4332);border:6px solid #8a5a2b;border-radius:14px;margin:10px 0;padding:10px;direction:ltr;box-shadow:0 6px 0 #0005}
+.seq{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px}.tm{min-width:54px;height:54px;line-height:54px;text-align:center;border-radius:50%;background:#ffd84d;color:#4a3000;font-weight:900;font-size:24px;border:3px solid #fff}.jp{font-weight:900;color:#7dffb0;font-size:18px;padding:0 2px}.q{background:#ff5d73;color:#fff;animation:pulse 1s infinite}.jp.q{background:none;color:#ff9fb0}@keyframes pulse{50%{opacity:.5}}
+table{width:100%;border-collapse:collapse;margin:10px 0}td,th{border:2px solid #fff5;padding:8px;text-align:center}th{background:#ffffff22}
+#report{background:#fff;color:#222;border-radius:20px;padding:22px;border:6px double #6a4bd6}#report h2{text-align:center;color:#3d2a94;margin:0}#report td,#report th{border-color:#999}#report th{background:#eee}
+.star{font-size:58px;filter:drop-shadow(0 0 12px gold)}
+@media print{body *{visibility:hidden}#report,#report *{visibility:visible}#report{position:absolute;inset:0;border:0}body{background:#fff}}
+</style></head><body>
+<div id="fb" class="fb"></div>
+<section id="start" class="screen on"><div class="glass center"><h1>ماجراجویی سه دنیای سکه‌ها</h1>
+<div class="scene" style="height:190px"><i class="layer l1"></i><i class="layer l2"></i><div class="rd"></div><i class="dash" style="top:78%"></i><div class="who" style="top:88%;left:20%"><span class="sp">🏃</span></div><div class="who" style="top:70%;left:55%"><span class="sp mt">🏍️</span></div></div>
+<input id="nm" placeholder="اسم خودت را بنویس" maxlength="30" style="margin-top:12px">
+<p style="margin:12px 0 4px"><b>سرعت جاده‌ی عددها:</b></p>
+<div class="row" id="sp"><button class="btn on" data-s="0">🐢 آهسته</button><button class="btn" data-s="1">🚶 متوسط</button><button class="btn" data-s="2">🐇 سریع</button></div>
+<div class="row"><button class="btn go" id="go">شروع ماجراجویی 🚀</button></div>
+<small>طراح: زهرا حیدری — دبستان غیردولتی کلام نور</small></div></section>
+<section id="intro" class="screen"><div class="glass center"><div style="font-size:90px" id="ie"></div><h1 id="it"></h1><p id="id" style="font-size:20px;line-height:1.9"></p><div class="row"><button class="btn go" id="ib">برو! ▶</button></div></div></section>
+<section id="play" class="screen"><div id="hud"><span id="hn"></span><span id="hw"></span><span id="hc"></span></div><div id="barw"><div id="bar"></div></div><div id="q"></div></section>
+<section id="fin" class="screen"><div class="glass center"><h1>ماجراجویی تمام شد! 🏆</h1><div id="stars"></div><h2 id="fs"></h2><div class="row"><button class="btn go" id="rp">📄 کارنامه‌ی من</button><button class="btn" onclick="location.reload()">🔁 بازی دوباره</button></div></div></section>
+<section id="rep" class="screen"><div id="report"></div><div class="row"><button class="btn go" onclick="window.print()">⬇️ دانلود کارنامه (PDF)</button><button class="btn" onclick="show('fin')">↩️ برگشت</button></div><p class="center"><small>در پنجره‌ی باز شده «ذخیره به‌صورت PDF» (Save as PDF) را انتخاب کنید.</small></p></section>
+<script>
+const $=s=>document.querySelector(s),Q=$('#q');
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const pick=a=>a[rnd(0,a.length-1)];
+const S={name:'',speed:0,log:[],r:{1:[0,0],2:[0,0],3:[0,0]},coins:0};
+const WN={1:'🏪 مغازه',2:'🏃 جاده‌ی عددها',3:'🗝️ ماز و موتور'};
+let curW=1;window.GO=null;
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==id));scrollTo(0,0)}
+function beep(ok,f){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type=ok?'triangle':'sawtooth';o.frequency.value=f||(ok?760:180);g.gain.value=.1;o.start();o.stop(c.currentTime+.18)}catch(e){}}
+function hud(){$('#hn').textContent='👤 '+S.name;$('#hw').textContent=WN[curW];$('#hc').textContent='🪙 '+fa(S.coins)}
+function bar(a,b){$('#bar').style.width=Math.min(100,a/b*100)+'%'}
+function rec(w,ok,q,given,right){S.r[w][1]++;if(ok){S.r[w][0]++;S.coins++}else S.log.push([w,q,given,right]);hud()}
+function fb(ok,txt,next){const f=$('#fb');f.className='fb on '+(ok?'ok':'no');f.textContent=txt;beep(ok);setTimeout(()=>{f.className='fb';next()},ok?850:2000)}
+const praise=()=>pick(['آفرین! 🌟','عالی بود! 🎉','درسته! ⭐','دمت گرم! ✨']);
+function ask(prompt,ans,cb,box=Q){let v='';box.innerHTML=`<div class="qt">${prompt}</div><div class="disp" id="dp">؟</div><div class="pad">`+[1,2,3,4,5,6,7,8,9,'⌫',0,'✔'].map(k=>`<button data-k="${k}">${typeof k=='number'?fa(k):k}</button>`).join('')+'</div>';
+ box.querySelector('.pad').onclick=e=>{const k=e.target.dataset.k;if(k==null)return;if(k=='⌫')v=v.slice(0,-1);else if(k=='✔'){if(!v)return;box.querySelector('.pad').onclick=null;cb(+v==ans,v);return}else if(v.length<4)v+=k;$('#dp').textContent=v?fa(v):'؟'}}
+function intro(w){window.GO=null;curW=w;const d={1:['🏪','دنیای ۱: مغازه‌ی سکه‌ها','تو فروشنده‌ای! مشتری‌ها می‌آیند. با سکه‌های ۱، ۵، ۱۰، ۱۰۰، ۲۵۰ و ۵۰۰ ریالی پول را بساز و سکه‌ها را عوض کن.'],2:['🏃','دنیای ۲: جاده‌ی عددها','بدو! تابلوی جواب‌ها جلوی تو می‌ایستد. هر قدر می‌خواهی سؤال را بخوان، دونده را به مسیر درست ببر و «برو» را بزن.'],3:['🏍️','دنیای ۳: ماز کارت‌ها و موتورسوار','اول با کارت‌ها و رقم‌ها عددهای سه‌رقمی بساز تا درها باز شوند. بعد با موتور برو و رازِ الگوها را کشف کن!']}[w];
+ $('#ie').textContent=d[0];$('#it').textContent=d[1];$('#id').textContent=d[2];$('#ib').onclick=()=>{show('play');hud();bar(0,1);[0,w1,w2,w3][w]()};show('intro')}
+function fly(b,to,done){const a=b.getBoundingClientRect(),z=to.getBoundingClientRect(),c=b.cloneNode(true);c.style.cssText=`position:fixed;left:${a.left}px;top:${a.top}px;margin:0;z-index:40;transition:all .33s ease-in;pointer-events:none`;document.body.appendChild(c);requestAnimationFrame(()=>{c.style.left=z.left+z.width/2-30+'px';c.style.top=z.top+'px';c.style.transform='scale(.5)'});setTimeout(()=>{c.remove();done()},340)}
+
+function drag(sel,drop,onDrop,onTap){Q.onpointerdown=e=>{const el=e.target.closest(sel);if(!el||el.disabled)return;const x0=e.clientX,y0=e.clientY;let g=null;
+ const mv=ev=>{if(!g&&Math.hypot(ev.clientX-x0,ev.clientY-y0)>8){g=el.cloneNode(true);g.style.cssText='position:fixed;margin:0;z-index:60;pointer-events:none;opacity:.9';document.body.appendChild(g)}if(g){g.style.left=ev.clientX-30+'px';g.style.top=ev.clientY-30+'px'}};
+ const up=ev=>{document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);if(g){g.remove();const t=document.elementFromPoint(ev.clientX,ev.clientY);if(t&&t.closest(drop))onDrop(el)}else onTap(el)};
+ document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up)}}
+// ---------- world 1: shop
+function w1(){Q.onpointerdown=null;Q.onclick=null;const T=7,K=['p','x','p','p','x','p','k'],CV=[1,5,10,100,250,500];let n=0;
+ const IT=[['🍎','سیب'],['🥛','شیر'],['🍪','کلوچه'],['✏️','مداد'],['🍬','آب‌نبات'],['🍞','نان'],['🧃','آبمیوه'],['🎈','بادکنک']];
+ const nx=()=>{bar(n,T);if(n>=T)return intro(2);const k=K[n++];k=='k'?kq():shop(k)};
+ const shop=k=>{const it=pick(IT);let tg,al=CV,tx,price=0;
+  if(k=='p'){price=rnd(11,699);tg=price;tx=`${it[1]} می‌خواهم! قیمتش ${fa(price)} ریال است. با سکه‌ها پولش را بده.`}
+  else{const e=pick([[250,[100,10]],[100,[10,5]],[500,[250,100]],[250,[100,10,5]]]);tg=e[0];al=e[1];tx=`این سکه‌ی ${fa(tg)} ریالی را فقط با سکه‌های ${e[1].map(fa).join(' و ')} ریالی عوض کن.`}
+  let st=[];
+  Q.innerHTML=`<div class="shop"><div class="shelf" style="top:56px">🥫🍎🥛🍪🍬</div><div class="shelf" style="top:132px">🧃🍞✏️🎈🥫</div><div class="kp">🧑‍🍳</div><div class="cu">${pick(['👧','🧒','👵','👨','👩','🧓'])}</div><div class="bub">${tx}</div><div class="cnt"><div class="reg" id="rg">۰ ریال</div>${k=='x'?'':`<div class="itm">${it[0]}<b>${fa(price)}</b></div>`}<div class="pile" id="pl"></div></div></div><div class="drawer">${CV.map(v=>`<button class="cn dg v${v}" data-v="${v}" ${al.includes(v)?'':'disabled'}><b>${fa(v)}</b><small>ریال</small></button>`).join('')}</div><p class="center"><small>سکه را بکش و روی مغازه رها کن (یا فقط روی آن بزن). بعد «تحویل بده» را بزن.</small></p><div class="row"><button class="btn" id="un">↩️ پس بگیر</button><button class="btn go" id="ok">تحویل بده 🤝</button></div>`;
+  const dr=()=>{const sm=st.reduce((a,b)=>a+b,0);$('#pl').innerHTML=st.map(v=>`<span class="cn v${v} mini"><b>${fa(v)}</b></span>`).join('');$('#rg').textContent=fa(sm)+' ریال'};
+  const add=v=>{if(st.length<30){st.push(v);dr();beep(true,500)}};
+  drag('.cn','.shop',b=>add(+b.dataset.v),b=>fly(b,$('#pl'),()=>add(+b.dataset.v)));
+  $('#un').onclick=()=>{st.pop();dr()};
+  $('#ok').onclick=()=>{const sm=st.reduce((a,b)=>a+b,0),ok=sm==tg;$('#ok').onclick=null;rec(1,ok,tx,fa(sm)+' ریال',fa(tg)+' ریال');fb(ok,ok?praise()+' 🪙':`جمع سکه‌ها ${fa(sm)} شد؛ باید ${fa(tg)} ریال می‌شد`,nx)}};
+ const kq=()=>{const k=rnd(2,9),v=rnd(0,3);const d=[[`${fa(k)} سکه‌ی ۱۰۰ ریالی را با چند سکه‌ی ۱۰ ریالی می‌شود عوض کرد؟`,k*10],[`${fa(k*10)} سکه‌ی ۱۰ ریالی برابر چند سکه‌ی ۱۰۰ ریالی است؟`,k],[`${fa(k*2)} سکه‌ی ۵ ریالی برابر چند سکه‌ی ۱۰ ریالی است؟`,k],[`${fa(k)} سکه‌ی ۱۰۰ ریالی چند ریال می‌شود؟`,k*100]][v];
+  ask('🧙‍♂️ '+d[0],d[1],(ok,g)=>{rec(1,ok,d[0],fa(g),fa(d[1]));fb(ok,ok?praise():'پاسخ درست: '+fa(d[1]),nx)})};
+ nx()}
+
+// ---------- number words
+const O=['','یک','دو','سه','چهار','پنج','شش','هفت','هشت','نه'],TN=['ده','یازده','دوازده','سیزده','چهارده','پانزده','شانزده','هفده','هجده','نوزده'],TS=['','','بیست','سی','چهل','پنجاه','شصت','هفتاد','هشتاد','نود'],H=['','صد','دویست','سیصد','چهارصد','پانصد','ششصد','هفتصد','هشتصد','نهصد'];
+function words(n){const h=Math.floor(n/100),t=Math.floor(n/10)%10,u=n%10,p=[];if(h)p.push(H[h]);if(t==1)p.push(TN[u]);else{if(t)p.push(TS[t]);if(u)p.push(O[u])}return p.join(' و ')}
+function wrongs(x){const s=String(x),c=new Set();[x+10,x-10,x+1,x-1,x+100,x-100,+(s[0]+s[2]+s[1]),+(s[1]+s[0]+s[2]),+(s[2]+s[1]+s[0])].forEach(v=>{if(v>=100&&v<=999&&v!=x)c.add(v)});return shuf([...c]).slice(0,2)}
+
+// ---------- world 2: runner
+function w2(){Q.onpointerdown=null;Q.onclick=null;const D=[6,4.5,3][S.speed],T=8,Y=[62,77,92];let n=0,lane=1,ready=false,cur=null;const ty=shuf([0,1,2,3,0,1,2,3]);
+ Q.innerHTML=`<div class="glass" style="padding:8px"><div class="qt" id="qt">آماده‌ای؟ 🏃</div></div><div class="scene" id="sc" style="height:340px;touch-action:none;margin-top:8px"><i class="layer l1"></i><i class="layer l2"></i><div class="rd"></div><i class="dash" style="top:69%"></i><i class="dash" style="top:84%"></i><div class="who" id="who" style="top:77%;left:12%;z-index:4"><span class="sp">🏃</span></div></div><div class="lanes"><button class="btn" data-l="0">⬆️ بالا</button><button class="btn" data-l="1">➡️ وسط</button><button class="btn" data-l="2">⬇️ پایین</button><button class="btn go" id="gb" style="flex:1.4">🚀 برو!</button></div><p class="center"><small>دونده را بکش و بالا یا پایین ببر (یا دکمه‌ها را بزن). بعد از انتخاب، «برو» را بزن. هر قدر لازم است وقت داری!</small></p>`;
+ const sc=$('#sc'),who=$('#who');sc.style.setProperty('--m',[1.6,1,.7][S.speed]);
+ const go=l=>{lane=Math.max(0,Math.min(2,l));who.style.top=Y[lane]+'%';who.style.zIndex=lane+3};
+ const yl=e=>{const r=sc.getBoundingClientRect(),y=(e.clientY-r.top)/r.height;go(y<.7?0:y<.84?1:2)};
+ let dg=0;sc.onpointerdown=e=>{dg=1;sc.setPointerCapture(e.pointerId);yl(e)};sc.onpointermove=e=>{if(dg)yl(e)};sc.onpointerup=()=>dg=0;
+ Q.querySelector('.lanes').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='gb')dash();else go(+b.dataset.l)};
+ window.GO=k=>{if(k=='ArrowUp')go(lane-1);if(k=='ArrowDown')go(lane+1);if(k=='Enter'||k==' ')dash()};
+ const mk=t=>{let ans=rnd(101,999),q,o,f=v=>fa(v),w=0;
+  if(t==0){q=`عدد «${words(ans)}» کدام است؟`;o=[ans,...wrongs(ans)]}
+  else if(t==1){q=`عدد ${fa(ans)} به حروف کدام است؟`;o=[ans,...wrongs(ans)];f=words;w=1}
+  else if(t==2){const h=ans-ans%100,te=ans%100-ans%10,u=ans%10;q=`${[h,te,u].filter(Boolean).map(fa).join(' + ')} چند می‌شود؟`;o=[ans,...wrongs(ans)]}
+  else{const a=rnd(1,9),b=rnd(1,9),c=rnd(1,9);ans=a*100+b*10+c;q=`${fa(a)} سکه‌ی ۱۰۰ ریالی، ${fa(b)} سکه‌ی ۱۰ ریالی و ${fa(c)} سکه‌ی ۱ ریالی روی هم چند ریال است؟`;o=[ans,...wrongs(ans)]}
+  return{q,ans,o:shuf(o),f,w}};
+ const spawn=()=>{if(n>=T){setTimeout(()=>intro(3),1000);return}bar(n,T);const d=mk(ty[n++]);$('#qt').innerHTML=d.q+'<br><small>🔍 با دقت بخوان، مسیر را انتخاب کن و «برو» را بزن</small>';
+  const g=document.createElement('div');g.className='gate';g.style.left='100%';g.innerHTML=d.o.map((v,i)=>`<div class="sg ${d.w?'w':''}" style="top:${Y[i]}%;z-index:${i+2}">${d.f(v)}</div>`).join('');sc.appendChild(g);cur={d,g,ci:d.o.indexOf(d.ans)};
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{g.style.transition=`left ${D}s ease-out`;g.style.left=sc.clientWidth*.42+'px'}));
+  setTimeout(()=>{ready=true},D*1000)};
+ const dash=()=>{if(!ready||!cur)return;ready=false;const{d,g,ci}=cur;cur=null;who.style.left='80%';
+  setTimeout(()=>{const ok=lane==ci,sg=g.children;sg[lane].classList.add(ok?'good':'bad');sg[ci].classList.add('good');rec(2,ok,d.q,d.f(d.o[lane]),d.f(d.ans));beep(ok);
+   const p=document.createElement('div');p.className='pop';p.style.cssText=`left:70%;top:${Y[lane]-26}%`;p.textContent=ok?'+🪙':'آخ! 💥';sc.appendChild(p);setTimeout(()=>p.remove(),1000);
+   if(ok)for(let i=0;i<6;i++){const c=document.createElement('span');c.className='bc';c.textContent='🪙';c.style.cssText=`left:72%;top:${Y[lane]-10}%;--x:${rnd(-60,90)}px`;sc.appendChild(c);setTimeout(()=>c.remove(),900)}else{who.classList.add('hit');setTimeout(()=>who.classList.remove('hit'),600);$('#qt').textContent='پاسخ درست: '+d.f(d.ans)}
+   setTimeout(()=>{g.style.transition='left 1.2s linear';g.style.left='-260px';who.style.left='12%';setTimeout(()=>g.remove(),1400)},1400);setTimeout(spawn,2600)},700)};
+ spawn()}
+
+// ---------- world 3: cards / digits then moto
+function w3(){Q.onpointerdown=null;Q.onclick=null;let ri=0,step=0;
+ const nz=()=>shuf([1,2,3,4,5,6,7,8,9]);
+ const ST=[{d:nz().slice(0,3),re:0,goal:0,tx:'با این ۳ کارت همه‌ی عددهای سه‌رقمی ممکن را بساز (هر کارت فقط یک بار).'},
+  {d:shuf([0,...nz().slice(0,2)]),re:0,goal:0,tx:'این بار یکی از کارت‌ها صفر است! هر کارت فقط یک بار.'},
+  {d:nz().slice(0,2),re:1,goal:0,tx:'با این دو رقم همه‌ی عددهای سه‌رقمی را بساز. رقم‌ها می‌توانند تکراری باشند!'},
+  {d:nz().slice(0,3),re:1,goal:12,tx:'با این رقم‌ها عدد سه‌رقمی بساز. رقم‌ها می‌توانند تکراری باشند. حداقل ۱۲ عدد متفاوت پیدا کن!'}];
+ const perms=(d,re)=>{const s=new Set();d.forEach((a,i)=>d.forEach((b,j)=>d.forEach((c,k)=>{if((re||(i!=j&&j!=k&&i!=k))&&a!=0)s.add(''+a+b+c)})));return [...s]};
+ const total=ST.reduce((a,s)=>a+(s.goal||perms(s.d,s.re).length),0)+8;
+ const round=()=>{if(ri>3)return moto();const r=ST[ri],dg=shuf(r.d),all=perms(dg,r.re),found=[];let sl=[];
+  const done=()=>{ri++;round()};
+  const dr=()=>{Q.innerHTML=`<div class="glass"><div class="qt">${r.tx}<br><small>${fa(found.length)} عدد پیدا شد${r.goal?' (هدف: '+fa(r.goal)+')':' از '+fa(all.length)}</small></div><div class="cards">${dg.map((d,i)=>`<button class="${r.re?'digit':'card'} dg ${!r.re&&sl.includes(i)?'used':''}" data-i="${i}">${fa(d)}</button>`).join('')}</div><div class="slots">${[0,1,2].map(i=>`<div class="slot" data-s="${i}">${sl[i]!=null?fa(dg[sl[i]]):''}</div>`).join('')}</div><p class="center"><small>${r.re?'رقم':'کارت'} را بکش و در خانه‌ها بینداز (یا روی آن بزن). برای برداشتن، روی خانه بزن.</small></p><div class="doors">${r.goal||all.length>8?found.map(a=>`<div class="door">🔓<b>${fa(a)}</b></div>`).join(''):all.map(a=>`<div class="door">${found.includes(a)?'🔓<b>'+fa(a)+'</b>':'🚪<b>؟</b>'}</div>`).join('')}</div>${r.goal&&found.length>=r.goal?'<div class="row"><button class="btn go" id="f3">تمام شد ✅</button></div>':''}</div>`};
+  const put=i=>{if(sl.length>2||(!r.re&&sl.includes(i)))return;sl.push(i);dr();if(sl.length==3)chk()};
+  const chk=()=>{const s=sl.map(i=>dg[i]).join('');sl=[];if(s[0]=='0'){rec(3,false,'ساخت عدد سه‌رقمی',fa(s),'صفر نمی‌تواند اول بیاید');fb(false,'صفر نمی‌تواند اول عدد بیاید!',dr)}
+   else if(found.includes(s)){rec(3,false,'ساخت عدد سه‌رقمی',fa(s)+' (تکراری)','عدد جدید');fb(false,'این عدد را قبلاً ساختی!',dr)}
+   else{found.push(s);rec(3,true);if(step<total-8)bar(++step,total);fb(true,praise(),()=>found.length==all.length?done():dr())}};
+  drag('.card,.digit','.slots',b=>put(+b.dataset.i),b=>put(+b.dataset.i));
+  Q.onclick=e=>{const s=e.target.closest('.slot');if(s&&sl[+s.dataset.s]!=null){sl.splice(+s.dataset.s,1);dr()}else if(e.target.id=='f3')done()};
+  dr()};
+ const moto=()=>{let p=0;
+  Q.onclick=null;Q.onpointerdown=null;Q.innerHTML=`<div class="qt" id="qt">الگو را کشف کن و موتور را به خط پایان برسان! 🏁</div><div class="scene dusk" id="sc" style="height:210px"><i class="layer l1"></i><i class="layer l2"></i><div class="rd"></div><i class="dash" style="top:80%"></i><div class="who" id="who" style="top:88%;left:4%"><span class="sp mt" id="mt">🏍️</span></div><span class="fl">🏁</span></div><div class="bb" id="bb"></div><div class="glass" id="kp"></div>`;
+  const mk=()=>{const a=rnd(1,4),j=rnd(1,3),d=rnd(1,2),J=[0,1,2,3].map(i=>j+i*d),t=[a];for(let i=0;i<4;i++)t.push(t[i]+J[i]);return{t,J}};
+  const nx=()=>{if(p>=4)return end();const o=mk(),pi=p++,seq=o.t.slice(0,4).map(fa).join('، ');
+   const draw=(j,t)=>{$('#bb').innerHTML='<div class="seq">'+o.t.slice(0,4).map((v,i)=>`<div class="tm">${fa(v)}</div>`+(i<3?`<div class="jp">+${fa(o.J[i])}</div>`:'')).join('')+`<div class="jp ${j?'':'q'}">+${j?fa(o.J[3]):'؟'}</div><div class="tm ${t?'':'q'}">${t?fa(o.t[4]):'؟'}</div></div>`};
+   const boost=()=>{const s=$('#sc'),m=$('#mt');s.classList.add('boost');m.classList.add('wheelie');setTimeout(()=>{s.classList.remove('boost');m.classList.remove('wheelie')},1400)};
+   draw(0,0);
+   ask('🔍 فاصله‌ها را نگاه کن. بین عدد چهارم و عدد بعدی چند تا اضافه می‌شود؟ (+؟)',o.J[3],(ok,g)=>{rec(3,ok,`الگوی ${seq}: فاصله‌ی بعدی`,fa(g),fa(o.J[3]));bar(++step,total);draw(1,0);
+    fb(ok,ok?praise():'فاصله‌ی درست: +'+fa(o.J[3]),()=>ask('حالا عدد بعدی الگو چند است؟',o.t[4],(ok2,g2)=>{rec(3,ok2,`الگوی ${seq}: عدد بعدی`,fa(g2),fa(o.t[4]));bar(++step,total);draw(1,1);
+     if(ok2){boost();$('#who').style.left=4+p*20+'%'}fb(ok2,ok2?praise()+' 🏍️💨':'عدد درست: '+fa(o.t[4]),nx)},$('#kp')))},$('#kp'))};
+  nx()};
+ round()}
+
+// ---------- end & report
+function end(){bar(1,1);let c=0,t=0;for(const k in S.r){c+=S.r[k][0];t+=S.r[k][1]}const p=Math.round(c/t*100);const st=p>=85?3:p>=60?2:1;
+ $('#stars').innerHTML='<span class="star">'+'⭐'.repeat(st)+'</span>';$('#fs').textContent=`${S.name}، ${fa(c)} پاسخ درست از ${fa(t)} — ${fa(S.coins)} سکه جمع کردی! 🪙`;show('fin')}
+function grade(p){return p>=90?'عالی':p>=75?'خیلی خوب':p>=50?'خوب':'نیاز به تلاش بیشتر'}
+$('#rp').onclick=()=>{let rows='',c=0,t=0;for(const k in S.r){const[a,b]=S.r[k];c+=a;t+=b;const p=b?Math.round(a/b*100):0;rows+=`<tr><td>${WN[k]}</td><td>${fa(a)}</td><td>${fa(b-a)}</td><td>${fa(p)}٪</td><td>${grade(p)}</td></tr>`}
+ const p=Math.round(c/t*100);const bad=S.log.slice(0,14).map(l=>`<tr><td>${l[1]}</td><td>${l[2]}</td><td>${l[3]}</td></tr>`).join('');
+ $('#report').innerHTML=`<h2>🏅 کارنامه‌ی ماجراجویی سکه‌ها</h2><p class="center">ریاضی دوم ابتدایی — صفحه‌های ۵۷، تمرین و حل مسئله</p><p><b>نام دانش‌آموز:</b> ${S.name} &nbsp;&nbsp; <b>تاریخ:</b> ${new Date().toLocaleDateString('fa-IR')}</p><table><tr><th>دنیا</th><th>درست</th><th>نادرست</th><th>درصد</th><th>ارزیابی</th></tr>${rows}<tr><th>کل</th><th>${fa(c)}</th><th>${fa(t-c)}</th><th>${fa(p)}٪</th><th>${grade(p)}</th></tr></table><p><b>سکه‌های جمع‌شده:</b> ${fa(S.coins)} 🪙</p>${bad?`<h3>موردهایی که باید مرور شوند</h3><table><tr><th>سؤال</th><th>پاسخ دانش‌آموز</th><th>پاسخ درست</th></tr>${bad}</table>`:'<h3>همه‌ی پاسخ‌ها درست بود! 🌟</h3>'}<p class="center"><small>طراح: زهرا حیدری — دبستان غیردولتی کلام نور</small></p>`;show('rep')};
+// ---------- start
+document.onkeydown=e=>{if(window.GO)window.GO(e.key)};
+$('#sp').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.speed=+b.dataset.s;[...$('#sp').children].forEach(x=>x.classList.toggle('on',x==b))};
+$('#go').onclick=()=>{const v=$('#nm').value.trim();if(!v){$('#nm').focus();$('#nm').style.borderColor='#ff5d73';return}S.name=v;intro(1)};
+</script></body></html>
